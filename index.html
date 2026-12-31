@@ -10,16 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0a2558;
-      --blue: #0b5ed7;
-      --blue-dark: #084298;
-      --blue-soft: #eef5ff;
-      --sky: #d9e8ff;
-      --text: #1c2434;
+      --navy: #071b40;
+      --navy-mid: #0d2f6b;
+      --blue: #0f52ba;
+      --blue-soft: #eef4fc;
+      --gold: #c69c48;
+      --gold-soft: #fbf6ea;
+      --text: #192232;
       --muted: #5a677d;
-      --line: #e2e8f0;
+      --line: #dfe6f0;
       --white: #ffffff;
-      --shadow: 0 12px 30px rgba(10, 37, 88, 0.08);
+      --shadow: 0 16px 38px rgba(7, 27, 64, 0.08);
       --radius: 16px;
     }
 
@@ -29,646 +30,291 @@
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
       background: var(--white);
-      line-height: 1.6;
+      line-height: 1.65;
       word-break: keep-all;
     }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
+    .container { width: min(1220px, 92%); margin: 0 auto; }
 
-    .container {
-      width: min(1200px, 92%);
-      margin: 0 auto;
+    /* ===== Top Utility Bar ===== */
+    .topbar {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
+    .topbar-wrap {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-links { display: flex; gap: 16px; }
+    .topbar-links a:hover { color: #fff; }
 
-    /* ===== Header ===== */
+    /* ===== Header & Dropdown ===== */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      z-index: 200;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
     .nav-wrap {
-      height: 76px;
+      height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .logo { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
     .logo-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue), var(--navy));
-      color: var(--white);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 16px;
-      letter-spacing: -0.5px;
+      width: 44px; height: 44px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff; display: grid; place-items: center;
+      font-weight: 900; font-size: 16px; border: 1px solid rgba(198,156,72,0.5);
     }
-    .logo-text strong {
-      display: block;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1.1;
+    .logo-text strong { display: block; font-size: 18px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+    .logo-text span { font-size: 11px; color: var(--muted); }
+
+    nav.main-nav { display: flex; align-items: center; gap: 6px; }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 12px 14px; font-weight: 700; font-size: 15px; color: var(--text);
+      border-radius: 8px;
     }
-    .logo-text span {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: -0.2px;
+    .nav-link:hover, .nav-item:hover .nav-link { color: var(--blue); background: var(--blue-soft); }
+
+    .dropdown {
+      position: absolute; top: 100%; left: 0; min-width: 200px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: var(--shadow); padding: 8px;
+      opacity: 0; visibility: hidden; transform: translateY(6px);
+      transition: 0.18s ease; z-index: 300;
     }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-weight: 700;
-      font-size: 15px;
-      color: #1f2937;
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      opacity: 1; visibility: visible; transform: translateY(0);
     }
-    nav a:hover { color: var(--blue); }
-    .header-cta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .dropdown a {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--text);
     }
+    .dropdown a:hover { background: var(--blue-soft); color: var(--blue); }
+
+    .header-cta { display: flex; gap: 8px; flex-shrink: 0; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.2s ease;
-      border: 1px solid transparent;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+      cursor: pointer; border: 1px solid transparent; transition: 0.2s ease;
     }
-    .btn-primary {
-      background: var(--blue);
-      color: var(--white);
-    }
-    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .btn-outline-white {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--white);
-      border-color: rgba(255, 255, 255, 0.7);
-    }
-    .btn-outline-white:hover { background: rgba(255, 255, 255, 0.24); }
-    .btn-outline-blue {
-      background: var(--white);
-      color: var(--blue);
-      border-color: var(--blue);
-    }
-    .btn-outline-blue:hover { background: var(--blue-soft); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--blue); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { filter: brightness(0.94); }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.55); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
 
     /* ===== Hero ===== */
     .hero {
-      position: relative;
       background:
-        linear-gradient(95deg, rgba(10, 37, 88, 0.94) 0%, rgba(11, 94, 215, 0.78) 52%, rgba(10, 37, 88, 0.52) 100%),
+        linear-gradient(100deg, rgba(7,27,64,0.95) 0%, rgba(13,47,107,0.85) 55%, rgba(7,27,64,0.62) 100%),
         url('https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      color: var(--white);
-      padding: 96px 0;
-      overflow: hidden;
+      color: #fff; padding: 92px 0 64px;
     }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #cfe2ff;
-      margin-bottom: 18px;
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(198,156,72,0.18); border: 1px solid rgba(198,156,72,0.5);
+      color: #f4dca6; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 18px;
     }
-    .hero-eyebrow::after {
-      content: "";
-      width: 56px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.55);
+    .hero h1 { font-size: clamp(32px, 4.5vw, 52px); font-weight: 900; line-height: 1.18; letter-spacing: -1px; max-width: 720px; margin-bottom: 18px; }
+    .hero p { font-size: 17px; color: #dce7f7; max-width: 600px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+    .hero-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px; gap: 16px;
     }
-    .hero h1 {
-      font-size: clamp(32px, 4.6vw, 52px);
-      line-height: 1.2;
-      font-weight: 900;
-      letter-spacing: -1px;
-      max-width: 680px;
-      margin-bottom: 18px;
-    }
-    .hero p {
-      font-size: 18px;
-      color: #e6efff;
-      max-width: 560px;
-      margin-bottom: 32px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .hero-strip strong { display: block; font-size: 15px; color: #f4dca6; }
+    .hero-strip span { font-size: 13px; color: #cbd5e1; }
 
-    /* ===== Section Common ===== */
-    section { padding: 80px 0; }
-    .section-head {
-      text-align: center;
-      margin-bottom: 44px;
+    /* ===== Sections ===== */
+    section { padding: 84px 0; }
+    .section-head { text-align: center; margin-bottom: 44px; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
     }
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      color: var(--blue);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .section-label::before,
-    .section-label::after {
-      content: "";
-      width: 28px;
-      height: 2px;
-      background: var(--blue);
-      opacity: 0.45;
-    }
-    .section-head h2 {
-      font-size: clamp(26px, 3vw, 36px);
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .section-head p {
-      color: var(--muted);
-      font-size: 15px;
-    }
+    .section-head h2 { font-size: clamp(26px, 3.1vw, 36px); font-weight: 900; color: var(--navy); margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 15px; max-width: 640px; margin: 0 auto; }
 
-    /* ===== About Us ===== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1.1fr 0.8fr;
-      gap: 32px;
-      align-items: center;
+    /* ===== Company Sub-navigation Tabs ===== */
+    .company-section { background: #f7f9fc; border-bottom: 1px solid var(--line); }
+    .sub-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 32px;
     }
-    .about-img {
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      height: 260px;
+    .sub-tab {
+      padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line);
+      background: #fff; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer;
     }
-    .about-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .about-copy .section-label::before { display: none; }
-    .about-copy h2 {
-      font-size: 32px;
-      color: var(--navy);
-      font-weight: 900;
-      margin: 6px 0 12px;
-    }
-    .about-copy p {
-      color: var(--muted);
-      margin-bottom: 22px;
-      font-size: 15px;
-    }
-    .about-values {
-      border-left: 1px solid var(--line);
-      padding-left: 28px;
-      display: grid;
-      gap: 18px;
-    }
-    .value-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 16px;
-    }
-    .value-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .value-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--blue-soft);
-      color: var(--blue);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
+    .sub-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-panel { display: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
+    .tab-panel.active { display: block; }
 
-    /* ===== Business ===== */
-    .business {
-      background: var(--blue-soft);
-    }
-    .biz-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-    .biz-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 32px 20px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(10, 37, 88, 0.05);
-      border: 1px solid rgba(11, 94, 215, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .biz-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(10, 37, 88, 0.1);
-    }
-    .biz-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--blue-soft);
-      color: var(--blue);
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      margin: 0 auto 16px;
-    }
-    .biz-card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .biz-card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .overview-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: center; }
+    .overview-grid img { border-radius: 12px; height: 290px; width: 100%; object-fit: cover; }
+    .kpi-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .kpi-mini div { background: var(--blue-soft); padding: 14px; border-radius: 10px; }
+    .kpi-mini strong { display: block; font-size: 19px; color: var(--navy); font-weight: 900; }
+    .kpi-mini span { font-size: 12px; color: var(--muted); }
 
-    /* ===== Products (Shopping Mall Link) ===== */
-    .prod-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+    .ceo-grid { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+    .ceo-card {
+      background: var(--navy); color: #fff; border-radius: 14px; padding: 28px 22px; text-align: center;
     }
+    .ceo-avatar {
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 14px;
+      background: rgba(198,156,72,0.2); border: 2px solid var(--gold);
+      display: grid; place-items: center; font-size: 28px; font-weight: 900; color: #f4dca6;
+    }
+    .ceo-quote { border-left: 3px solid var(--gold); padding-left: 18px; color: var(--navy); font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+
+    .history-list { display: grid; gap: 16px; }
+    .history-row {
+      display: grid; grid-template-columns: 130px 1fr; gap: 20px;
+      padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line); background: #fcfdff;
+    }
+    .history-year { font-weight: 900; color: var(--blue); font-size: 16px; }
+
+    .location-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: stretch; }
+    .map-box {
+      min-height: 270px; border-radius: 12px; background: linear-gradient(135deg, #dce8f8, #eef4fc);
+      border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center;
+      align-items: center; padding: 24px; text-align: center; gap: 12px;
+    }
+    .info-list { list-style: none; display: grid; gap: 12px; font-size: 14.5px; }
+    .info-list li { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+
+    /* ===== Process & Business ===== */
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .process-card {
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; background: #fff;
+      position: relative;
+    }
+    .step-num { font-size: 12px; font-weight: 900; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; }
+    .process-card h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+    .process-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* ===== Products & Filter ===== */
+    .products-sec { background: var(--blue-soft); }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+      background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--muted);
+    }
+    .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .prod-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--white);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #fff; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--line); display: flex; flex-direction: column;
+      box-shadow: 0 8px 20px rgba(7,27,64,0.04);
     }
-    .prod-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-    .prod-thumb {
-      height: 180px;
-      background: #f4f7fb;
-      overflow: hidden;
-    }
-    .prod-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .prod-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .prod-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--blue);
-      background: var(--blue-soft);
-      padding: 3px 8px;
-      border-radius: 999px;
-      align-self: flex-start;
-      margin-bottom: 8px;
-    }
-    .prod-body h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .prod-body p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      flex: 1;
-    }
-    .prod-link {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--blue);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .prod-thumb { height: 176px; background: #f1f5f9; }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .prod-tag { font-size: 11px; font-weight: 800; color: var(--navy); background: var(--gold-soft); border: 1px solid rgba(198,156,72,0.4); padding: 2px 9px; border-radius: 999px; align-self: flex-start; margin-bottom: 8px; }
+    .prod-body h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .prod-body p { font-size: 13px; color: var(--muted); flex: 1; margin-bottom: 14px; }
+    .prod-link { font-size: 13px; font-weight: 800; color: var(--blue); }
 
-    /* ===== Performance ===== */
-    .performance {
-      background: linear-gradient(120deg, #071e46 0%, #0b3c8a 100%);
-      color: var(--white);
-      padding: 64px 0;
-    }
-    .perf-wrap {
-      display: grid;
-      grid-template-columns: 1.2fr 2fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .perf-copy .section-label { color: #9ec5fe; }
-    .perf-copy .section-label::before { display: none; }
-    .perf-copy .section-label::after { background: #9ec5fe; }
-    .perf-copy h2 { font-size: 32px; font-weight: 900; margin: 6px 0 10px; }
-    .perf-copy p { color: #dbeafe; font-size: 15px; }
-    .perf-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      text-align: center;
-    }
-    .stat-box {
-      border-left: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 10px 16px;
-    }
-    .stat-num {
-      font-size: clamp(28px, 3.2vw, 40px);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .stat-label {
-      font-size: 14px;
-      color: #cfe2ff;
-    }
+    /* ===== Performance & Partners ===== */
+    .performance { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-mid) 100%); color: #fff; padding: 68px 0; }
+    .perf-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
+    .perf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; }
+    .stat-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 24px 14px; }
+    .stat-num { font-size: clamp(28px, 3vw, 38px); font-weight: 900; color: #f4dca6; }
+    .stat-label { font-size: 13.5px; color: #dce7f7; margin-top: 4px; }
 
-    /* ===== Partners ===== */
-    .partners { background: #f8fafc; }
-    .partner-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
+    .partner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .partner-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 26px 18px;
-      text-align: center;
-      font-weight: 800;
-      color: var(--navy);
-      font-size: 16px;
-      box-shadow: 0 4px 12px rgba(10, 37, 88, 0.04);
+      border: 1px solid var(--line); border-radius: 12px; padding: 24px 16px; text-align: center;
+      background: #fff; font-weight: 800; color: var(--navy);
     }
-    .partner-card span {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .partner-card small { display: block; font-weight: 500; color: var(--muted); margin-top: 4px; }
 
     /* ===== Quote Form ===== */
+    .quote-sec { background: #f7f9fc; }
     .quote-box {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 36px;
-      box-shadow: var(--shadow);
-      max-width: 860px;
-      margin: 0 auto;
+      max-width: 880px; margin: 0 auto; background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow);
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .form-field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .form-field input,
-    .form-field textarea,
-    .form-field select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-    .form-field input:focus,
-    .form-field textarea:focus,
-    .form-field select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12);
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .form-field label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px;
     }
     .form-full { grid-column: 1 / -1; }
 
     /* ===== Footer ===== */
-    footer {
-      background: #071b40;
-      color: #cbd5e1;
-      padding: 40px 0 32px;
-      font-size: 13px;
-    }
-    .footer-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 18px;
-    }
-    .footer-brand strong {
-      display: block;
-      color: var(--white);
-      font-size: 18px;
-      font-weight: 900;
-    }
-    .footer-brand span { color: #94a3b8; font-size: 12px; }
-    .footer-info {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-      line-height: 1.7;
-    }
-    .footer-copy {
-      color: #94a3b8;
-      font-size: 12px;
-      margin-top: 14px;
-    }
+    footer { background: var(--navy); color: #cbd5e1; padding: 44px 0 34px; font-size: 13px; }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }
+    .footer-info { display: flex; flex-wrap: wrap; gap: 6px 20px; line-height: 1.75; }
 
-    /* ===== Floating Chat & Kakao ===== */
-    .floating-actions {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .fab {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-      cursor: pointer;
-      border: none;
-    }
+    /* ===== Floating & Chatbot ===== */
+    .floating-actions { position: fixed; right: 22px; bottom: 22px; z-index: 350; display: flex; flex-direction: column; gap: 10px; }
+    .fab { padding: 13px 18px; border-radius: 999px; font-weight: 800; font-size: 13.5px; border: none; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.2); display: inline-flex; align-items: center; gap: 8px; }
     .fab-kakao { background: #fee500; color: #191919; }
-    .fab-bot { background: var(--blue); color: var(--white); }
+    .fab-bot { background: var(--blue); color: #fff; }
 
-    /* ===== Chatbot Modal ===== */
     .chat-panel {
-      position: fixed;
-      right: 22px;
-      bottom: 138px;
-      width: min(340px, 90vw);
-      background: var(--white);
-      border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(10, 37, 88, 0.24);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      z-index: 210;
-      display: none;
+      position: fixed; right: 22px; bottom: 138px; width: min(340px, 90vw);
+      background: #fff; border-radius: 18px; border: 1px solid var(--line);
+      box-shadow: 0 18px 42px rgba(7,27,64,0.24); overflow: hidden; z-index: 360; display: none;
     }
     .chat-panel.open { display: block; }
-    .chat-head {
-      background: var(--navy);
-      color: var(--white);
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .chat-close {
-      background: none;
-      border: none;
-      color: var(--white);
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .chat-body {
-      padding: 14px;
-      height: 250px;
-      overflow-y: auto;
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-    }
-    .msg {
-      padding: 10px 12px;
-      border-radius: 12px;
-      max-width: 88%;
-    }
-    .msg-bot {
-      background: var(--white);
-      border: 1px solid var(--line);
-      align-self: flex-start;
-    }
-    .msg-user {
-      background: var(--blue);
-      color: var(--white);
-      align-self: flex-end;
-    }
-    .chat-quick {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 12px;
-      background: var(--white);
-      border-top: 1px solid var(--line);
-    }
-    .quick-btn {
-      font-size: 11px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--sky);
-      background: var(--blue-soft);
-      color: var(--blue);
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .chat-input {
-      display: flex;
-      border-top: 1px solid var(--line);
-    }
-    .chat-input input {
-      flex: 1;
-      border: none;
-      padding: 11px 12px;
-      font-size: 13px;
-      outline: none;
-    }
-    .chat-input button {
-      background: var(--blue);
-      color: var(--white);
-      border: none;
-      padding: 0 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .chat-head { background: var(--navy); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+    .chat-close { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+    .chat-body { padding: 14px; height: 240px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+    .msg { padding: 10px 12px; border-radius: 12px; max-width: 88%; }
+    .msg-bot { background: #fff; border: 1px solid var(--line); align-self: flex-start; }
+    .msg-user { background: var(--blue); color: #fff; align-self: flex-end; }
+    .chat-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--line); background: #fff; }
+    .quick-btn { font-size: 11px; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--blue-soft); color: var(--navy); font-weight: 700; cursor: pointer; }
+    .chat-input { display: flex; border-top: 1px solid var(--line); }
+    .chat-input input { flex: 1; border: none; padding: 11px 12px; font-size: 13px; outline: none; }
+    .chat-input button { background: var(--navy); color: #fff; border: none; padding: 0 16px; font-weight: 700; cursor: pointer; }
 
-    /* ===== Responsive ===== */
-    @media (max-width: 960px) {
-      nav { display: none; }
-      .about-grid,
-      .perf-wrap { grid-template-columns: 1fr; }
-      .about-values { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
-      .biz-grid,
-      .prod-grid,
-      .partner-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat-box { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; }
+    @media (max-width: 980px) {
+      nav.main-nav { display: none; }
+      .hero-strip, .process-grid, .prod-grid, .partner-grid { grid-template-columns: repeat(2, 1fr); }
+      .overview-grid, .ceo-grid, .location-grid, .perf-wrap { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .biz-grid,
-      .prod-grid,
-      .partner-grid,
-      .perf-stats,
-      .form-grid { grid-template-columns: 1fr; }
-      .hero { padding: 68px 0; }
-      .quote-box { padding: 24px 18px; }
+      .hero-strip, .process-grid, .prod-grid, .partner-grid, .perf-stats, .form-grid { grid-template-columns: 1fr; }
+      .topbar { display: none; }
+      .quote-box, .tab-panel { padding: 22px 16px; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-wrap">
+      <span>기업·지자체·공공기관 맞춤형 판촉물·기념품 전문기업 TS365(더수)</span>
+      <div class="topbar-links">
+        <a href="#company" data-open-tab="greeting">대표인사</a>
+        <a href="#company" data-open-tab="history">회사연혁</a>
+        <a href="#company" data-open-tab="location">찾아오시는 길</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Header -->
   <header>
@@ -677,19 +323,34 @@
         <div class="logo-badge">TS</div>
         <div class="logo-text">
           <strong>TS365 티에스기프트</strong>
-          <span>기업·기관 맞춤형 프로모션 솔루션</span>
+          <span>ENTERPRISE PROMOTION &amp; GIFT</span>
         </div>
       </a>
-      <nav>
-        <a href="#about">회사소개</a>
-        <a href="#business">사업소개</a>
-        <a href="#products">대표상품</a>
-        <a href="#performance">주요실적</a>
-        <a href="#partners">주요거래처</a>
+
+      <nav class="main-nav" aria-label="주메뉴">
+        <div class="nav-item">
+          <a href="#company" class="nav-link" data-open-tab="overview">회사소개 ▾</a>
+          <div class="dropdown">
+            <a href="#company" data-open-tab="overview">회사개요 <span>&rsaquo;</span></a>
+            <a href="#company" data-open-tab="greeting">대표인사 <span>&rsaquo;</span></a>
+            <a href="#company" data-open-tab="history">회사연혁 <span>&rsaquo;</span></a>
+            <a href="#company" data-open-tab="location">찾아오시는 길 <span>&rsaquo;</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#process" class="nav-link">납품프로세스</a>
+        </div>
+        <div class="nav-item">
+          <a href="#products" class="nav-link">대표상품</a>
+        </div>
+        <div class="nav-item">
+          <a href="#partners" class="nav-link">협력·납품업체</a>
+        </div>
       </nav>
+
       <div class="header-cta">
-        <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="btn btn-outline-blue">쇼핑몰 바로가기</a>
-        <a href="#quote" class="btn btn-primary">상품문의 / 견적요청</a>
+        <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="btn btn-outline">쇼핑몰 바로가기</a>
+        <a href="#quote" class="btn btn-primary">견적요청</a>
       </div>
     </div>
   </header>
@@ -697,121 +358,176 @@
   <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <div class="hero-eyebrow">PROMOTIONAL GIFT SOLUTION</div>
-      <h1>기업의 가치를 높이는<br />맞춤형 판촉물·기념품 솔루션</h1>
-      <p>기획부터 디자인, 인쇄, 제작, 대량 납품까지 원스톱으로 제공하는 기업·공공기관 판촉물 전문기업 <strong>TS365(더수)</strong>입니다.</p>
+      <div class="hero-tag">B2B · B2G CUSTOM PROMOTIONAL SOLUTION</div>
+      <h1>브랜드 품격을 높이는<br />맞춤형 판촉물·기념품 솔루션</h1>
+      <p>기획, CI/로고 시안, 정밀 제작, 공공기관·대기업 대량 납품까지 한 번에 연결하는 <strong>TS365 티에스기프트(더수)</strong>입니다.</p>
       <div class="hero-actions">
-        <a href="#about" class="btn btn-primary">회사소개 보기 &rsaquo;</a>
-        <a href="#quote" class="btn btn-outline-white">대량 견적문의</a>
+        <a href="#quote" class="btn btn-gold">대량 납품 견적문의</a>
+        <a href="#company" data-open-tab="history" class="btn btn-ghost">회사연혁 및 소개</a>
+      </div>
+      <div class="hero-strip">
+        <div><strong>원스톱 납품</strong><span>시안·인쇄·패키징 일괄 관리</span></div>
+        <div><strong>쇼핑몰 직결</strong><span>ts365.co.kr 대표상품 즉시 연결</span></div>
+        <div><strong>기관·기업 대응</strong><span>견적서·서류·일정 맞춤 지원</span></div>
+        <div><strong>실시간 상담</strong><span>AI 챗봇 · 오픈카톡 · 전화</span></div>
       </div>
     </div>
   </section>
 
-  <!-- About Us -->
-  <section id="about">
-    <div class="container about-grid">
-      <div class="about-img">
-        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="TS365 기업 건물 이미지" />
-      </div>
-      <div class="about-copy">
-        <div class="section-label">ABOUT US</div>
-        <h2>회사소개</h2>
-        <p>TS365(더수)는 기업, 지자체, 공공기관의 행사·홍보·기념 목적에 딱 맞는 판촉물과 기념품을 합리적인 단가와 안정적인 납기로 공급합니다. 소량 맞춤 제작부터 대량 납품까지 믿고 맡길 수 있는 파트너입니다.</p>
-        <a href="#quote" class="btn btn-outline-blue">납품 상담하기 &rsaquo;</a>
-      </div>
-      <div class="about-values">
-        <div class="value-item"><span class="value-icon">🏆</span> 신뢰와 품질</div>
-        <div class="value-item"><span class="value-icon">🤝</span> 고객 맞춤 서비스</div>
-        <div class="value-item"><span class="value-icon">💎</span> 지속적인 파트너십</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Our Business -->
-  <section id="business" class="business">
+  <!-- Company Sub-route Section -->
+  <section id="company" class="company-section">
     <div class="container">
       <div class="section-head">
-        <div class="section-label">OUR BUSINESS</div>
-        <h2>사업소개</h2>
-        <p>기업·기관·단체의 다양한 니즈에 맞는 판촉물·기념품을 기획, 제작, 공급하는 종합 솔루션을 제공합니다.</p>
+        <div class="eyebrow">ABOUT TS365</div>
+        <h2>회사소개</h2>
+        <p>상단 메뉴 또는 아래 단계별 탭을 통해 회사개요, 대표인사, 회사연혁, 찾아오시는 길을 확인하실 수 있습니다.</p>
       </div>
-      <div class="biz-grid">
-        <div class="biz-card">
-          <div class="biz-icon">🎁</div>
-          <h3>기업 행사·기념품</h3>
-          <p>창립기념일, 주주총회, VIP 사은품, 임직원 명절 선물세트 맞춤 구성</p>
+
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab active" data-tab="overview">회사개요</button>
+        <button type="button" class="sub-tab" data-tab="greeting">대표인사</button>
+        <button type="button" class="sub-tab" data-tab="history">회사연혁</button>
+        <button type="button" class="sub-tab" data-tab="location">찾아오시는 길</button>
+      </div>
+
+      <!-- 1. 회사개요 -->
+      <div class="tab-panel active" id="panel-overview">
+        <div class="overview-grid">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="TS365 사옥 전경" />
+          <div>
+            <div class="eyebrow">COMPANY OVERVIEW</div>
+            <h3 style="font-size:26px; color:var(--navy); margin-bottom:12px;">신뢰 기반의 판촉물·기념품 전문 파트너</h3>
+            <p style="color:var(--muted);">더수(TS365 티에스기프트)는 대구 남구 대명동을 거점으로 기업 행사, 창립기념품, 지자체 캠페인, 공공기관 납품에 최적화된 상품을 공급합니다. 온라인 쇼핑몰(ts365.co.kr)의 폭넓은 상품군과 B2B 맞춤 견적 시스템을 결합했습니다.</p>
+            <div class="kpi-mini">
+              <div><strong>3,000+</strong><span>누적 납품(임시)</span></div>
+              <div><strong>500+</strong><span>거래 기관·기업(임시)</span></div>
+              <div><strong>원스톱</strong><span>기획·인쇄·배송</span></div>
+            </div>
+          </div>
         </div>
-        <div class="biz-card">
-          <div class="biz-icon">✒️</div>
-          <h3>브랜드 제작·디자인</h3>
-          <p>로고 인쇄, 각인, 패키지 디자인 시안 확인 후 정밀 제작</p>
+      </div>
+
+      <!-- 2. 대표인사 -->
+      <div class="tab-panel" id="panel-greeting">
+        <div class="ceo-grid">
+          <div class="ceo-card">
+            <div class="ceo-avatar">장</div>
+            <strong style="font-size:18px; display:block;">장현애 대표</strong>
+            <span style="font-size:12px; color:#cbd5e1;">더수 · TS365 티에스기프트</span>
+          </div>
+          <div>
+            <div class="ceo-quote">“기념품은 단순한 물건이 아니라, 받는 분의 기억에 남는 브랜드의 첫인상입니다.”</div>
+            <p style="color:var(--muted); margin-bottom:12px;">안녕하십니까. TS365 티에스기프트를 찾아주신 고객 여러분께 깊이 감사드립니다. 저희는 수량과 예산, 행사 성격에 맞지 않는 획일적인 추천 대신 실제 활용도와 인쇄 완성도를 우선으로 제안해 왔습니다.</p>
+            <p style="color:var(--muted);">앞으로도 정확한 납기 준수, 투명한 단가 안내, 사후 대응까지 책임지는 기업·공공기관 전담 파트너로 거듭나겠습니다.</p>
+          </div>
         </div>
-        <div class="biz-card">
-          <div class="biz-icon">📦</div>
-          <h3>기관·단체 납품</h3>
-          <p>지자체, 공공기관, 학교, 병원 대량 납품 및 행정 서류 지원</p>
+      </div>
+
+      <!-- 3. 회사연혁 -->
+      <div class="tab-panel" id="panel-history">
+        <div class="history-list">
+          <div class="history-row">
+            <div class="history-year">2016년</div>
+            <div><strong>통신판매업 신고 및 온라인 판촉물 사업 전개</strong><p style="color:var(--muted); font-size:14px;">대구남구-0100호 기반 판촉물·기념품 쇼핑몰 운영 체계 구축</p></div>
+          </div>
+          <div class="history-row">
+            <div class="history-year">확장기</div>
+            <div><strong>기업·지자체·기관 맞춤형 대량 납품 라인 강화</strong><p style="color:var(--muted); font-size:14px;">텀블러, 타월 선물세트, 디지털 기기, 인쇄 맞춤 제작 프로세스 고도화</p></div>
+          </div>
+          <div class="history-row">
+            <div class="history-year">현재</div>
+            <div><strong>B2B/B2G 기업관(ts365.com 예정) &amp; 쇼핑몰(ts365.co.kr) 이원화</strong><p style="color:var(--muted); font-size:14px;">신규 도메인·자동화 관리 및 챗봇·오픈카톡 상담 창구 일원화 추진</p></div>
+          </div>
         </div>
-        <div class="biz-card">
-          <div class="biz-icon">📅</div>
-          <h3>행사·프로모션 지원</h3>
-          <p>박람회, 세미나, 캠페인 일정에 맞춘 신속 납기 관리</p>
+      </div>
+
+      <!-- 4. 찾아오시는 길 -->
+      <div class="tab-panel" id="panel-location">
+        <div class="location-grid">
+          <div class="map-box">
+            <strong style="font-size:18px; color:var(--navy);">대구광역시 남구 명덕로28길 17-9 (대명동) 1층상가</strong>
+            <span style="font-size:13.5px; color:var(--muted);">추후 카카오맵/네이버지도 임베드 또는 길찾기 링크로 교체</span>
+            <a href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AA%85%EB%8D%95%EB%A1%9C28%EA%B8%B8%2017-9" target="_blank" rel="noopener" class="btn btn-primary">카카오맵에서 위치 보기</a>
+          </div>
+          <ul class="info-list">
+            <li><strong>상호 / 대표:</strong> 더수 / 장현애</li>
+            <li><strong>대표전화:</strong> 1644-8903 (급한연락: 010-4632-0723)</li>
+            <li><strong>팩스 / 이메일:</strong> 0504-491-8448 / jinma74@naver.com</li>
+            <li><strong>상담시간:</strong> 09:00~18:00 (점심 12:00~13:00, 주말·공휴일 휴무)</li>
+          </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">WORKFLOW</div>
+        <h2>맞춤 제작 및 납품 프로세스</h2>
+        <p>초기 견적부터 인쇄 시안 확인, 대량 출고까지 단계별로 관리합니다.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-card"><div class="step-num">STEP 01</div><h3>품목·예산 상담</h3><p>행사 목적, 수량, 납기일에 맞춘 추천 리스트 및 단가 제안</p></div>
+        <div class="process-card"><div class="step-num">STEP 02</div><h3>로고·시안 확정</h3><p>AI/벡터 로고 반영, 인쇄 위치 및 패키지 시안 최종 컨펌</p></div>
+        <div class="process-card"><div class="step-num">STEP 03</div><h3>정밀 제작·검수</h3><p>협력 공장 연계 제작 및 불량·오탈자 사전 검수</p></div>
+        <div class="process-card"><div class="step-num">STEP 04</div><h3>안전 배송·정산</h3><p>지정일 납품 완료 및 세금계산서·견적서 등 증빙 지원</p></div>
       </div>
     </div>
   </section>
 
   <!-- Products -->
-  <section id="products">
+  <section id="products" class="products-sec">
     <div class="container">
       <div class="section-head">
-        <div class="section-label">BEST PRODUCTS</div>
-        <h2>대표 상품 &amp; 신상품</h2>
-        <p>클릭하시면 기존 쇼핑몰(ts365.co.kr)의 상세 구매 페이지로 바로 연결됩니다.</p>
+        <div class="eyebrow">CURATED CATALOG</div>
+        <h2>대표 상품 &amp; 신상품 (쇼핑몰 연동)</h2>
+        <p>카테고리를 선택하거나 카드를 누르면 기존 쇼핑몰(ts365.co.kr) 구매 창으로 연결됩니다.</p>
       </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">전체</button>
+        <button type="button" class="filter-btn" data-filter="gift">기념품·텀블러</button>
+        <button type="button" class="filter-btn" data-filter="set">선물세트·타월</button>
+        <button type="button" class="filter-btn" data-filter="tech">디지털·사무</button>
+      </div>
+
       <div class="prod-grid">
-        <!-- TODO: 실제 ts365.co.kr 상품 상세 URL로 교체 -->
-        <article class="prod-card">
-          <div class="prod-thumb">
-            <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80" alt="스테인리스 텀블러" />
-          </div>
+        <article class="prod-card" data-cat="gift">
+          <div class="prod-thumb"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80" alt="텀블러" /></div>
           <div class="prod-body">
-            <span class="prod-tag">인기상품</span>
-            <h3>텀블러·보온병 모음</h3>
-            <p>기업 로고 각인 가능, 행사·기념품 베스트셀러</p>
-            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰에서 보기 &rsaquo;</a>
+            <span class="prod-tag">베스트</span>
+            <h3>스테인리스 텀블러·보온병</h3>
+            <p>사계절 행사·창립기념품 인기 품목, 레이저 각인 가능</p>
+            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰 구매창 이동 &rsaquo;</a>
           </div>
         </article>
-        <article class="prod-card">
-          <div class="prod-thumb">
-            <img src="https://images.unsplash.com/photo-1586864387789-628af9feed72?auto=format&fit=crop&w=700&q=80" alt="무선충전기 및 전자기기" />
-          </div>
-          <div class="prod-body">
-            <span class="prod-tag">기획전</span>
-            <h3>무선충전기·디지털 판촉물</h3>
-            <p>실용성 높은 사무실·생활 필수 전자기념품</p>
-            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰에서 보기 &rsaquo;</a>
-          </div>
-        </article>
-        <article class="prod-card">
-          <div class="prod-thumb">
-            <img src="https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&w=700&q=80" alt="송월 타월 선물세트" />
-          </div>
+        <article class="prod-card" data-cat="set">
+          <div class="prod-thumb"><img src="https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&w=700&q=80" alt="타월 선물세트" /></div>
           <div class="prod-body">
             <span class="prod-tag">답례품</span>
             <h3>송월 프리미엄 타월 세트</h3>
-            <p>명절·창립기념·행사 답례품으로 꾸준한 선호</p>
-            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰에서 보기 &rsaquo;</a>
+            <p>명절·주주총회·기관 행사 답례품으로 검증된 구성</p>
+            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰 구매창 이동 &rsaquo;</a>
           </div>
         </article>
-        <article class="prod-card">
-          <div class="prod-thumb">
-            <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=700&q=80" alt="볼펜 및 필기구" />
+        <article class="prod-card" data-cat="tech">
+          <div class="prod-thumb"><img src="https://images.unsplash.com/photo-1586864387789-628af9feed72?auto=format&fit=crop&w=700&q=80" alt="무선충전기" /></div>
+          <div class="prod-body">
+            <span class="prod-tag">신상품</span>
+            <h3>무선충전기·차량용 공기청정기</h3>
+            <p>VIP 고객 감사 및 임직원 프로모션용 실속 기기</p>
+            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰 구매창 이동 &rsaquo;</a>
           </div>
+        </article>
+        <article class="prod-card" data-cat="tech">
+          <div class="prod-thumb"><img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=700&q=80" alt="필기구" /></div>
           <div class="prod-body">
             <span class="prod-tag">대량납품</span>
-            <h3>볼펜·필기구·사무문구</h3>
-            <p>세미나·관공서 홍보용 가성비 대량 인쇄 가능</p>
-            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰에서 보기 &rsaquo;</a>
+            <h3>볼펜·메모큐브·사무문구</h3>
+            <p>세미나·박람회·관공서 홍보용 대량 단가 대응</p>
+            <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="prod-link">쇼핑몰 구매창 이동 &rsaquo;</a>
           </div>
         </article>
       </div>
@@ -819,88 +535,55 @@
   </section>
 
   <!-- Performance -->
-  <section id="performance" class="performance">
+  <section class="performance">
     <div class="container perf-wrap">
-      <div class="perf-copy">
-        <div class="section-label">OUR PERFORMANCE</div>
-        <h2>주요실적</h2>
-        <p>기업, 지자체, 공공기관 등 다양한 분야의 판촉물 납품 경험을 보유하고 있습니다.</p>
+      <div>
+        <div class="eyebrow" style="color:#f4dca6;">PERFORMANCE</div>
+        <h2 style="font-size:32px; font-weight:900; margin-bottom:8px;">주요 납품 실적</h2>
+        <p style="color:#dce7f7; font-size:14.5px;">고객사 최종 확정 수치로 교체 예정인 시안 지표입니다.</p>
       </div>
-      <!-- TODO: 고객사 확정 실적 수치로 교체 -->
       <div class="perf-stats">
-        <div class="stat-box">
-          <div class="stat-num">3,000+</div>
-          <div class="stat-label">누적 납품건수 (임시)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">500+</div>
-          <div class="stat-label">거래 고객사 (임시)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">10년+</div>
-          <div class="stat-label">업력 및 노하우 (임시)</div>
-        </div>
+        <div class="stat-box"><div class="stat-num">3,000+</div><div class="stat-label">누적 납품건수(임시)</div></div>
+        <div class="stat-box"><div class="stat-num">500+</div><div class="stat-label">거래 기관·기업(임시)</div></div>
+        <div class="stat-box"><div class="stat-num">10년+</div><div class="stat-label">현장 운영 경험(임시)</div></div>
       </div>
     </div>
   </section>
 
   <!-- Partners -->
-  <section id="partners" class="partners">
+  <section id="partners">
     <div class="container">
       <div class="section-head">
-        <div class="section-label">PARTNERS</div>
-        <h2>주요 거래처</h2>
-        <p>고객사 확정 후 실제 납품 기관·기업 로고 이미지로 교체됩니다.</p>
+        <div class="eyebrow">PARTNERS &amp; CLIENTS</div>
+        <h2>협력 및 납품업체 홍보</h2>
+        <p>확정된 기관·기업 로고는 <code>assets/partners/</code>에 올려 이미지로 교체합니다.</p>
       </div>
-      <!-- TODO: 실제 거래처 로고 및 기관명으로 교체 -->
       <div class="partner-grid">
-        <div class="partner-card">대구광역시<span>지자체 (예시)</span></div>
-        <div class="partner-card">수성구청<span>공공기관 (예시)</span></div>
-        <div class="partner-card">대한체육회<span>단체 (예시)</span></div>
-        <div class="partner-card">한국전력공사<span>공기업 (예시)</span></div>
+        <div class="partner-card">대구광역시<small>지자체 (예시)</small></div>
+        <div class="partner-card">수성구청<small>공공기관 (예시)</small></div>
+        <div class="partner-card">대한체육회<small>단체 (예시)</small></div>
+        <div class="partner-card">한국전력공사<small>공기업 (예시)</small></div>
       </div>
     </div>
   </section>
 
-  <!-- Quote Inquiry -->
-  <section id="quote">
+  <!-- Quote -->
+  <section id="quote" class="quote-sec">
     <div class="container">
       <div class="section-head">
-        <div class="section-label">CONTACT &amp; QUOTE</div>
-        <h2>간편 견적문의</h2>
-        <p>품목·수량·희망 납기일을 남겨주시면 담당자가 빠르게 회신드립니다.</p>
+        <div class="eyebrow">INQUIRY</div>
+        <h2>기업·기관 견적요청</h2>
+        <p>품목, 예상 수량, 희망 납기일을 남겨주시면 맞춤 견적을 안내해 드립니다.</p>
       </div>
-      <!-- TODO: Formspree 엔드포인트 연결 시 action 주소 교체 -->
-      <form class="quote-box" onsubmit="event.preventDefault(); alert('1차 시안에서는 접수 알림만 표시됩니다. 오픈카톡 또는 1644-8903으로 문의 주세요.');">
+      <form class="quote-box" onsubmit="event.preventDefault(); alert('시안 상태입니다. 오픈카톡 또는 1644-8903으로 문의해 주세요.');">
         <div class="form-grid">
-          <div class="form-field">
-            <label for="company">기업·기관명</label>
-            <input id="company" type="text" placeholder="예: ○○구청 / (주)○○기업" required />
-          </div>
-          <div class="form-field">
-            <label for="phone">담당자 연락처</label>
-            <input id="phone" type="tel" placeholder="예: 010-1234-5678" required />
-          </div>
-          <div class="form-field">
-            <label for="category">관심 품목</label>
-            <select id="category">
-              <option>텀블러 / 보온병</option>
-              <option>타월 / 선물세트</option>
-              <option>볼펜 / 사무문구</option>
-              <option>무선충전기 / 디지털</option>
-              <option>기타 맞춤 제작</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="qty">예상 수량</label>
-            <input id="qty" type="text" placeholder="예: 500개" />
-          </div>
-          <div class="form-field form-full">
-            <label for="msg">문의 내용 (희망 납기일·인쇄 여부 등)</label>
-            <textarea id="msg" rows="4" placeholder="필요한 행사 일정, 예산 범위, 로고 인쇄 여부를 적어주세요."></textarea>
-          </div>
+          <div class="form-field"><label for="co">기관·기업명</label><input id="co" type="text" required placeholder="예: ○○시청 / (주)○○" /></div>
+          <div class="form-field"><label for="tel">연락처</label><input id="tel" type="tel" required placeholder="010-0000-0000" /></div>
+          <div class="form-field"><label for="item">관심 품목</label><select id="item"><option>텀블러·보온병</option><option>타월·선물세트</option><option>무선충전기·디지털</option><option>볼펜·문구</option><option>기타 맞춤</option></select></div>
+          <div class="form-field"><label for="qty">예상 수량</label><input id="qty" type="text" placeholder="예: 1,000개" /></div>
+          <div class="form-field form-full"><label for="note">요청사항</label><textarea id="note" rows="4" placeholder="인쇄 사양, 행사 일정, 납품 지역 등을 적어주세요."></textarea></div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">견적 요청하기</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">견적요청 접수</button>
       </form>
     </div>
   </section>
@@ -909,13 +592,8 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div class="footer-brand">
-          <strong>TS365 티에스기프트 (더수)</strong>
-          <span>기업·공공기관 맞춤형 판촉물·기념품 전문기업</span>
-        </div>
-        <div>
-          대표번호 <strong style="color:#fff; font-size:16px;">1644-8903</strong> · 급한연락 010-4632-0723
-        </div>
+        <div><strong style="color:#fff; font-size:18px;">TS365 티에스기프트 (더수)</strong><br /><span style="color:#94a3b8;">기업·공공기관 판촉물·기념품 전문</span></div>
+        <div>대표번호 <strong style="color:#f4dca6; font-size:16px;">1644-8903</strong> · 급한연락 010-4632-0723</div>
       </div>
       <div class="footer-info">
         <span>상호: 더수</span>
@@ -926,84 +604,92 @@
         <span>FAX: 0504-491-8448</span>
         <span>E-MAIL: jinma74@naver.com</span>
       </div>
-      <div class="footer-copy">
-        © 2026 더수 (TS365 티에스기프트). All rights reserved.
-      </div>
+      <p style="color:#94a3b8; margin-top:14px; font-size:12px;">© 2026 더수 (TS365 티에스기프트). All rights reserved.</p>
     </div>
   </footer>
 
   <!-- Floating Buttons -->
   <div class="floating-actions">
-    <!-- TODO: 실제 오픈카톡 URL로 교체 -->
-    <a href="#" onclick="alert('TS365 오픈카톡 링크가 확정되면 여기에 연결됩니다.'); return false;" class="fab fab-kakao">💬 오픈카톡 문의</a>
-    <button type="button" class="fab fab-bot" id="toggleBot">🤖 AI 챗봇 상담</button>
+    <a href="#" onclick="alert('TS365 오픈카톡 링크 확정 후 연결됩니다.'); return false;" class="fab fab-kakao">💬 오픈카톡</a>
+    <button type="button" class="fab fab-bot" id="botToggle">🤖 로봇채팅</button>
   </div>
 
-  <!-- Chatbot Panel -->
-  <div class="chat-panel" id="chatPanel" aria-label="TS365 상담 챗봇">
+  <!-- Chatbot -->
+  <div class="chat-panel" id="chatPanel">
     <div class="chat-head">
-      <span>TS365 견적 안내 챗봇 (시안)</span>
-      <button type="button" class="chat-close" id="closeBot">&times;</button>
+      <span>TS365 안내 챗봇</span>
+      <button type="button" class="chat-close" id="chatClose">&times;</button>
     </div>
     <div class="chat-body" id="chatBody">
-      <div class="msg msg-bot">안녕하세요! TS365 티에스기프트입니다. 대량납품, 인쇄 시안, 운영시간 등 궁금한 점을 선택하거나 입력해 주세요.</div>
+      <div class="msg msg-bot">안녕하세요! TS365 티에스기프트입니다. 대량납품 견적, 로고 인쇄, 찾아오시는 길 등을 물어보세요.</div>
     </div>
     <div class="chat-quick">
-      <button type="button" class="quick-btn" data-q="대량 납품 견적">대량 납품 견적</button>
-      <button type="button" class="quick-btn" data-q="로고 인쇄 가능 여부">로고 인쇄</button>
-      <button type="button" class="quick-btn" data-q="운영시간 및 연락처">연락처</button>
+      <button type="button" class="quick-btn" data-q="대량납품 견적">대량납품 견적</button>
+      <button type="button" class="quick-btn" data-q="찾아오시는 길">찾아오시는 길</button>
+      <button type="button" class="quick-btn" data-q="쇼핑몰 연결">쇼핑몰 연결</button>
     </div>
     <div class="chat-input">
-      <input type="text" id="chatInput" placeholder="질문을 입력하세요..." />
+      <input type="text" id="chatInput" placeholder="질문 입력..." />
       <button type="button" id="chatSend">전송</button>
     </div>
   </div>
 
   <script>
-    const chatPanel = document.getElementById('chatPanel');
-    const toggleBot = document.getElementById('toggleBot');
-    const closeBot = document.getElementById('closeBot');
-    const chatBody = document.getElementById('chatBody');
-    const chatInput = document.getElementById('chatInput');
-    const chatSend = document.getElementById('chatSend');
-
-    toggleBot.addEventListener('click', () => chatPanel.classList.toggle('open'));
-    closeBot.addEventListener('click', () => chatPanel.classList.remove('open'));
-
-    function appendMsg(text, who) {
-      const div = document.createElement('div');
-      div.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
-      div.textContent = text;
-      chatBody.appendChild(div);
-      chatBody.scrollTop = chatBody.scrollHeight;
+    // 회사소개 단계 탭 전환
+    const tabs = document.querySelectorAll('.sub-tab');
+    const panels = document.querySelectorAll('.tab-panel');
+    function openCompanyTab(key) {
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === key));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + key));
     }
-
-    function reply(q) {
-      if (q.includes('견적') || q.includes('대량')) {
-        return '품목·수량·희망 납기일을 상단 [간편 견적문의]에 남겨주시거나 1644-8903으로 연락 주시면 맞춤 단가표를 안내해 드립니다.';
-      }
-      if (q.includes('인쇄') || q.includes('로고')) {
-        return '텀블러, 타월, 볼펜, 무선충전기 등 대부분의 판촉물에 로고 인쇄 및 레이저 각인이 가능합니다.';
-      }
-      if (q.includes('연락') || q.includes('시간') || q.includes('전화')) {
-        return '대표번호는 1644-8903 (급한연락 010-4632-0723), 이메일은 jinma74@naver.com 입니다. 평일 09:00~18:00(점심 12~13시) 운영됩니다.';
-      }
-      return '문의 감사합니다. 상세 견적과 납기 상담은 1644-8903 또는 오픈카톡으로 빠르게 도와드리겠습니다.';
-    }
-
-    function handleSend(text) {
-      const val = (text || chatInput.value).trim();
-      if (!val) return;
-      appendMsg(val, 'user');
-      chatInput.value = '';
-      setTimeout(() => appendMsg(reply(val), 'bot'), 300);
-    }
-
-    chatSend.addEventListener('click', () => handleSend());
-    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSend(); });
-    document.querySelectorAll('.quick-btn').forEach(btn => {
-      btn.addEventListener('click', () => handleSend(btn.dataset.q));
+    tabs.forEach(t => t.addEventListener('click', () => openCompanyTab(t.dataset.tab)));
+    document.querySelectorAll('[data-open-tab]').forEach(el => {
+      el.addEventListener('click', () => openCompanyTab(el.dataset.openTab));
     });
+
+    // 상품 필터
+    const fBtns = document.querySelectorAll('.filter-btn');
+    const pCards = document.querySelectorAll('.prod-card');
+    fBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        fBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        pCards.forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // 챗봇
+    const panel = document.getElementById('chatPanel');
+    const bodyEl = document.getElementById('chatBody');
+    const inputEl = document.getElementById('chatInput');
+    document.getElementById('botToggle').addEventListener('click', () => panel.classList.toggle('open'));
+    document.getElementById('chatClose').addEventListener('click', () => panel.classList.remove('open'));
+    function addMsg(txt, who) {
+      const d = document.createElement('div');
+      d.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+      d.textContent = txt;
+      bodyEl.appendChild(d);
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+    }
+    function answer(q) {
+      if (q.includes('견적') || q.includes('납품')) return '품목·수량·납기일을 [견적요청]에 남기시거나 1644-8903으로 문의해 주세요.';
+      if (q.includes('길') || q.includes('주소') || q.includes('위치')) return '대구광역시 남구 명덕로28길 17-9 (대명동) 1층상가입니다.';
+      if (q.includes('쇼핑몰') || q.includes('구매')) return '대표상품 카드 또는 상단 [쇼핑몰 바로가기]에서 www.ts365.co.kr로 이동하실 수 있습니다.';
+      return '상세 상담은 오픈카톡 또는 1644-8903(급한연락 010-4632-0723)으로 연결됩니다.';
+    }
+    function send(q) {
+      const val = (q || inputEl.value).trim();
+      if (!val) return;
+      addMsg(val, 'user');
+      inputEl.value = '';
+      setTimeout(() => addMsg(answer(val), 'bot'), 250);
+    }
+    document.getElementById('chatSend').addEventListener('click', () => send());
+    inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+    document.querySelectorAll('.quick-btn').forEach(b => b.addEventListener('click', () => send(b.dataset.q)));
   </script>
 </body>
 </html>
