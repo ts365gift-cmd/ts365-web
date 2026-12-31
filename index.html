@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TS365 티에스기프트 | 기업·공공기관 맞춤형 판촉물·기념품 전문기업</title>
   <meta name="description" content="더수(TS365 티에스기프트) - 기업, 지자체, 공공기관 맞춤형 판촉물·기념품·답례품 기획, 디자인, 제작, 대량납품 전문기업." />
+  <link rel="icon" type="image/png" href="assets/logo/favicon/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -14,6 +15,7 @@
       --navy-mid: #0d2f6b;
       --blue: #0f52ba;
       --blue-soft: #eef4fc;
+      --red: #c8232c;
       --gold: #c69c48;
       --gold-soft: #fbf6ea;
       --text: #192232;
@@ -37,7 +39,7 @@
     img { max-width: 100%; display: block; }
     .container { width: min(1220px, 92%); margin: 0 auto; }
 
-    /* ===== Top Utility Bar ===== */
+    /* ===== Top Bar ===== */
     .topbar {
       background: var(--navy);
       color: #cbd5e1;
@@ -54,7 +56,7 @@
     .topbar-links { display: flex; gap: 16px; }
     .topbar-links a:hover { color: #fff; }
 
-    /* ===== Header & Dropdown ===== */
+    /* ===== Header ===== */
     header {
       position: sticky;
       top: 0;
@@ -64,21 +66,31 @@
       border-bottom: 1px solid var(--line);
     }
     .nav-wrap {
-      height: 78px;
+      height: 80px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
-    .logo { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
-    .logo-badge {
-      width: 44px; height: 44px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff; display: grid; place-items: center;
-      font-weight: 900; font-size: 16px; border: 1px solid rgba(198,156,72,0.5);
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .logo img { height: 48px; width: auto; object-fit: contain; }
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      color: var(--navy);
+      font-size: 18px;
     }
-    .logo-text strong { display: block; font-size: 18px; font-weight: 900; color: var(--navy); line-height: 1.1; }
-    .logo-text span { font-size: 11px; color: var(--muted); }
+    .logo-fallback span {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+    }
 
     nav.main-nav { display: flex; align-items: center; gap: 6px; }
     .nav-item { position: relative; }
@@ -90,7 +102,7 @@
     .nav-link:hover, .nav-item:hover .nav-link { color: var(--blue); background: var(--blue-soft); }
 
     .dropdown {
-      position: absolute; top: 100%; left: 0; min-width: 200px;
+      position: absolute; top: 100%; left: 0; min-width: 208px;
       background: var(--white); border: 1px solid var(--line); border-radius: 12px;
       box-shadow: var(--shadow); padding: 8px;
       opacity: 0; visibility: hidden; transform: translateY(6px);
@@ -114,6 +126,8 @@
     }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: var(--blue); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { filter: brightness(0.92); }
     .btn-gold { background: var(--gold); color: #fff; }
     .btn-gold:hover { filter: brightness(0.94); }
     .btn-outline { background: #fff; color: var(--navy); border-color: var(--line); }
@@ -152,13 +166,11 @@
       color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
     }
     .section-head h2 { font-size: clamp(26px, 3.1vw, 36px); font-weight: 900; color: var(--navy); margin-bottom: 10px; }
-    .section-head p { color: var(--muted); font-size: 15px; max-width: 640px; margin: 0 auto; }
+    .section-head p { color: var(--muted); font-size: 15px; max-width: 660px; margin: 0 auto; }
 
-    /* ===== Company Sub-navigation Tabs ===== */
+    /* ===== Company Sub-route Section ===== */
     .company-section { background: #f7f9fc; border-bottom: 1px solid var(--line); }
-    .sub-tabs {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 32px;
-    }
+    .sub-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 32px; }
     .sub-tab {
       padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line);
       background: #fff; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer;
@@ -175,15 +187,13 @@
     .kpi-mini span { font-size: 12px; color: var(--muted); }
 
     .ceo-grid { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
-    .ceo-card {
-      background: var(--navy); color: #fff; border-radius: 14px; padding: 28px 22px; text-align: center;
-    }
+    .ceo-card { background: var(--navy); color: #fff; border-radius: 14px; padding: 28px 22px; text-align: center; }
     .ceo-avatar {
       width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 14px;
       background: rgba(198,156,72,0.2); border: 2px solid var(--gold);
       display: grid; place-items: center; font-size: 28px; font-weight: 900; color: #f4dca6;
     }
-    .ceo-quote { border-left: 3px solid var(--gold); padding-left: 18px; color: var(--navy); font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .ceo-quote { border-left: 3px solid var(--red); padding-left: 18px; color: var(--navy); font-size: 18px; font-weight: 700; margin-bottom: 16px; }
 
     .history-list { display: grid; gap: 16px; }
     .history-row {
@@ -192,26 +202,52 @@
     }
     .history-year { font-weight: 900; color: var(--blue); font-size: 16px; }
 
-    .location-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: stretch; }
-    .map-box {
-      min-height: 270px; border-radius: 12px; background: linear-gradient(135deg, #dce8f8, #eef4fc);
-      border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center;
-      align-items: center; padding: 24px; text-align: center; gap: 12px;
-    }
-    .info-list { list-style: none; display: grid; gap: 12px; font-size: 14.5px; }
-    .info-list li { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-
-    /* ===== Process & Business ===== */
-    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .process-card {
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; background: #fff;
+    /* ===== Location with Google Map Background ===== */
+    .location-map-wrap {
       position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 430px;
+      background: #e2e8f0;
     }
-    .step-num { font-size: 12px; font-weight: 900; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; }
+    .location-map-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 1;
+    }
+    .location-overlay-card {
+      position: relative;
+      z-index: 2;
+      margin: 22px;
+      max-width: 410px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .info-list { list-style: none; display: grid; gap: 10px; font-size: 13.5px; margin-top: 14px; }
+    .info-list li { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+    /* ===== Process ===== */
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .process-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; background: #fff; }
+    .step-num { font-size: 12px; font-weight: 900; color: var(--red); letter-spacing: 1px; margin-bottom: 8px; }
     .process-card h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
     .process-card p { font-size: 13.5px; color: var(--muted); }
 
-    /* ===== Products & Filter ===== */
+    /* ===== Products ===== */
     .products-sec { background: var(--blue-soft); }
     .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
     .filter-btn {
@@ -228,7 +264,7 @@
     .prod-thumb { height: 176px; background: #f1f5f9; }
     .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .prod-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .prod-tag { font-size: 11px; font-weight: 800; color: var(--navy); background: var(--gold-soft); border: 1px solid rgba(198,156,72,0.4); padding: 2px 9px; border-radius: 999px; align-self: flex-start; margin-bottom: 8px; }
+    .prod-tag { font-size: 11px; font-weight: 800; color: var(--red); background: #fdecec; padding: 2px 9px; border-radius: 999px; align-self: flex-start; margin-bottom: 8px; }
     .prod-body h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
     .prod-body p { font-size: 13px; color: var(--muted); flex: 1; margin-bottom: 14px; }
     .prod-link { font-size: 13px; font-weight: 800; color: var(--blue); }
@@ -244,8 +280,10 @@
     .partner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .partner-card {
       border: 1px solid var(--line); border-radius: 12px; padding: 24px 16px; text-align: center;
-      background: #fff; font-weight: 800; color: var(--navy);
+      background: #fff; font-weight: 800; color: var(--navy); min-height: 108px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
     }
+    .partner-card img { max-height: 44px; width: auto; object-fit: contain; margin-bottom: 8px; }
     .partner-card small { display: block; font-weight: 500; color: var(--muted); margin-top: 4px; }
 
     /* ===== Quote Form ===== */
@@ -263,7 +301,9 @@
 
     /* ===== Footer ===== */
     footer { background: var(--navy); color: #cbd5e1; padding: 44px 0 34px; font-size: 13px; }
-    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }
+    .footer-logo-box { background: #fff; padding: 8px 14px; border-radius: 10px; display: inline-flex; align-items: center; }
+    .footer-logo-box img { height: 38px; width: auto; object-fit: contain; }
     .footer-info { display: flex; flex-wrap: wrap; gap: 6px 20px; line-height: 1.75; }
 
     /* ===== Floating & Chatbot ===== */
@@ -293,7 +333,10 @@
     @media (max-width: 980px) {
       nav.main-nav { display: none; }
       .hero-strip, .process-grid, .prod-grid, .partner-grid { grid-template-columns: repeat(2, 1fr); }
-      .overview-grid, .ceo-grid, .location-grid, .perf-wrap { grid-template-columns: 1fr; }
+      .overview-grid, .ceo-grid, .perf-wrap { grid-template-columns: 1fr; }
+      .location-map-wrap { display: flex; flex-direction: column; min-height: auto; }
+      .location-map-wrap iframe { position: relative; height: 300px; order: 2; }
+      .location-overlay-card { margin: 0; max-width: none; border-radius: 0; order: 1; }
     }
     @media (max-width: 600px) {
       .hero-strip, .process-grid, .prod-grid, .partner-grid, .perf-stats, .form-grid { grid-template-columns: 1fr; }
@@ -304,7 +347,6 @@
 </head>
 <body>
 
-  <!-- Utility Bar -->
   <div class="topbar">
     <div class="container topbar-wrap">
       <span>기업·지자체·공공기관 맞춤형 판촉물·기념품 전문기업 TS365(더수)</span>
@@ -316,15 +358,11 @@
     </div>
   </div>
 
-  <!-- Header -->
   <header>
     <div class="container nav-wrap">
-      <a href="#" class="logo">
-        <div class="logo-badge">TS</div>
-        <div class="logo-text">
-          <strong>TS365 티에스기프트</strong>
-          <span>ENTERPRISE PROMOTION &amp; GIFT</span>
-        </div>
+      <a href="#" class="logo" aria-label="TS365 티에스기프트 홈">
+        <img src="assets/logo/main/ts365-logo.png" alt="TS365 티에스기프트 로고" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="logo-fallback"><span>TS</span>티에스기프트</div>
       </a>
 
       <nav class="main-nav" aria-label="주메뉴">
@@ -337,25 +375,18 @@
             <a href="#company" data-open-tab="location">찾아오시는 길 <span>&rsaquo;</span></a>
           </div>
         </div>
-        <div class="nav-item">
-          <a href="#process" class="nav-link">납품프로세스</a>
-        </div>
-        <div class="nav-item">
-          <a href="#products" class="nav-link">대표상품</a>
-        </div>
-        <div class="nav-item">
-          <a href="#partners" class="nav-link">협력·납품업체</a>
-        </div>
+        <div class="nav-item"><a href="#process" class="nav-link">납품프로세스</a></div>
+        <div class="nav-item"><a href="#products" class="nav-link">대표상품</a></div>
+        <div class="nav-item"><a href="#partners" class="nav-link">협력·납품업체</a></div>
       </nav>
 
       <div class="header-cta">
         <a href="http://www.ts365.co.kr" target="_blank" rel="noopener" class="btn btn-outline">쇼핑몰 바로가기</a>
-        <a href="#quote" class="btn btn-primary">견적요청</a>
+        <a href="#quote" class="btn btn-red">견적요청</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="container">
       <div class="hero-tag">B2B · B2G CUSTOM PROMOTIONAL SOLUTION</div>
@@ -374,13 +405,12 @@
     </div>
   </section>
 
-  <!-- Company Sub-route Section -->
   <section id="company" class="company-section">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">ABOUT TS365</div>
         <h2>회사소개</h2>
-        <p>상단 메뉴 또는 아래 단계별 탭을 통해 회사개요, 대표인사, 회사연혁, 찾아오시는 길을 확인하실 수 있습니다.</p>
+        <p>상단 메뉴 또는 탭을 통해 회사개요, 대표인사, 회사연혁, 찾아오시는 길을 단계별로 확인하실 수 있습니다.</p>
       </div>
 
       <div class="sub-tabs" role="tablist">
@@ -390,7 +420,6 @@
         <button type="button" class="sub-tab" data-tab="location">찾아오시는 길</button>
       </div>
 
-      <!-- 1. 회사개요 -->
       <div class="tab-panel active" id="panel-overview">
         <div class="overview-grid">
           <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="TS365 사옥 전경" />
@@ -399,15 +428,14 @@
             <h3 style="font-size:26px; color:var(--navy); margin-bottom:12px;">신뢰 기반의 판촉물·기념품 전문 파트너</h3>
             <p style="color:var(--muted);">더수(TS365 티에스기프트)는 대구 남구 대명동을 거점으로 기업 행사, 창립기념품, 지자체 캠페인, 공공기관 납품에 최적화된 상품을 공급합니다. 온라인 쇼핑몰(ts365.co.kr)의 폭넓은 상품군과 B2B 맞춤 견적 시스템을 결합했습니다.</p>
             <div class="kpi-mini">
-              <div><strong>3,000+</strong><span>누적 납품(임시)</span></div>
-              <div><strong>500+</strong><span>거래 기관·기업(임시)</span></div>
-              <div><strong>원스톱</strong><span>기획·인쇄·배송</span></div>
+              <div><strong id="kpi-orders">3,000+</strong><span>누적 납품(임시)</span></div>
+              <div><strong id="kpi-clients">500+</strong><span>거래 기관·기업(임시)</span></div>
+              <div><strong id="kpi-years">10년+</strong><span>현장 운영(임시)</span></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 2. 대표인사 -->
       <div class="tab-panel" id="panel-greeting">
         <div class="ceo-grid">
           <div class="ceo-card">
@@ -417,15 +445,14 @@
           </div>
           <div>
             <div class="ceo-quote">“기념품은 단순한 물건이 아니라, 받는 분의 기억에 남는 브랜드의 첫인상입니다.”</div>
-            <p style="color:var(--muted); margin-bottom:12px;">안녕하십니까. TS365 티에스기프트를 찾아주신 고객 여러분께 깊이 감사드립니다. 저희는 수량과 예산, 행사 성격에 맞지 않는 획일적인 추천 대신 실제 활용도와 인쇄 완성도를 우선으로 제안해 왔습니다.</p>
-            <p style="color:var(--muted);">앞으로도 정확한 납기 준수, 투명한 단가 안내, 사후 대응까지 책임지는 기업·공공기관 전담 파트너로 거듭나겠습니다.</p>
+            <p style="color:var(--muted); margin-bottom:12px;">안녕하십니까. TS365 티에스기프트를 찾아주신 고객 여러분께 깊이 감사드립니다. 수량과 예산, 행사 성격에 맞지 않는 획일적인 추천 대신 실제 활용도와 인쇄 완성도를 우선으로 제안해 왔습니다.</p>
+            <p style="color:var(--muted);">정확한 납기 준수, 투명한 단가 안내, 사후 대응까지 책임지는 기업·공공기관 전담 파트너로 함께하겠습니다.</p>
           </div>
         </div>
       </div>
 
-      <!-- 3. 회사연혁 -->
       <div class="tab-panel" id="panel-history">
-        <div class="history-list">
+        <div class="history-list" id="historyList">
           <div class="history-row">
             <div class="history-year">2016년</div>
             <div><strong>통신판매업 신고 및 온라인 판촉물 사업 전개</strong><p style="color:var(--muted); font-size:14px;">대구남구-0100호 기반 판촉물·기념품 쇼핑몰 운영 체계 구축</p></div>
@@ -436,31 +463,39 @@
           </div>
           <div class="history-row">
             <div class="history-year">현재</div>
-            <div><strong>B2B/B2G 기업관(ts365.com 예정) &amp; 쇼핑몰(ts365.co.kr) 이원화</strong><p style="color:var(--muted); font-size:14px;">신규 도메인·자동화 관리 및 챗봇·오픈카톡 상담 창구 일원화 추진</p></div>
+            <div><strong>B2B/B2G 기업관 &amp; 쇼핑몰(ts365.co.kr) 이원화</strong><p style="color:var(--muted); font-size:14px;">GitHub 기반 관리 및 챗봇·오픈카톡 상담 창구 일원화 추진</p></div>
           </div>
         </div>
       </div>
 
-      <!-- 4. 찾아오시는 길 -->
       <div class="tab-panel" id="panel-location">
-        <div class="location-grid">
-          <div class="map-box">
-            <strong style="font-size:18px; color:var(--navy);">대구광역시 남구 명덕로28길 17-9 (대명동) 1층상가</strong>
-            <span style="font-size:13.5px; color:var(--muted);">추후 카카오맵/네이버지도 임베드 또는 길찾기 링크로 교체</span>
-            <a href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AA%85%EB%8D%95%EB%A1%9C28%EA%B8%B8%2017-9" target="_blank" rel="noopener" class="btn btn-primary">카카오맵에서 위치 보기</a>
+        <div class="location-map-wrap">
+          <iframe
+            title="TS365 티에스기프트 구글지도"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AA%85%EB%8D%95%EB%A1%9C28%EA%B8%B8%2017-9&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+          <div class="location-overlay-card">
+            <div class="eyebrow">LOCATION &amp; MAP</div>
+            <h3 style="font-size:20px; color:var(--navy); margin-bottom:6px;">찾아오시는 길</h3>
+            <p style="font-size:13.5px; color:var(--muted);">배경 구글지도에서 확대·축소·이동이 가능하며, 아래 버튼으로 카카오맵·네이버지도·구글지도를 바로 열 수 있습니다.</p>
+            <ul class="info-list">
+              <li><strong>주소:</strong> 대구광역시 남구 명덕로28길 17-9 (대명동) 1층상가</li>
+              <li><strong>대표전화:</strong> 1644-8903 (급한연락: 010-4632-0723)</li>
+              <li><strong>팩스/메일:</strong> 0504-491-8448 / jinma74@naver.com</li>
+            </ul>
+            <div class="map-actions">
+              <a href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AA%85%EB%8D%95%EB%A1%9C28%EA%B8%B8%2017-9" target="_blank" rel="noopener" class="btn btn-gold">카카오맵</a>
+              <a href="https://map.naver.com/v5/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AA%85%EB%8D%95%EB%A1%9C28%EA%B8%B8%2017-9" target="_blank" rel="noopener" class="btn btn-primary">네이버지도</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%AA%85%EB%8D%95%EB%A1%9C28%EA%B8%B8%2017-9" target="_blank" rel="noopener" class="btn btn-outline">구글지도 크게보기</a>
+            </div>
           </div>
-          <ul class="info-list">
-            <li><strong>상호 / 대표:</strong> 더수 / 장현애</li>
-            <li><strong>대표전화:</strong> 1644-8903 (급한연락: 010-4632-0723)</li>
-            <li><strong>팩스 / 이메일:</strong> 0504-491-8448 / jinma74@naver.com</li>
-            <li><strong>상담시간:</strong> 09:00~18:00 (점심 12:00~13:00, 주말·공휴일 휴무)</li>
-          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Process -->
   <section id="process">
     <div class="container">
       <div class="section-head">
@@ -477,7 +512,6 @@
     </div>
   </section>
 
-  <!-- Products -->
   <section id="products" class="products-sec">
     <div class="container">
       <div class="section-head">
@@ -493,7 +527,7 @@
         <button type="button" class="filter-btn" data-filter="tech">디지털·사무</button>
       </div>
 
-      <div class="prod-grid">
+      <div class="prod-grid" id="productGrid">
         <article class="prod-card" data-cat="gift">
           <div class="prod-thumb"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80" alt="텀블러" /></div>
           <div class="prod-body">
@@ -534,7 +568,6 @@
     </div>
   </section>
 
-  <!-- Performance -->
   <section class="performance">
     <div class="container perf-wrap">
       <div>
@@ -543,22 +576,21 @@
         <p style="color:#dce7f7; font-size:14.5px;">고객사 최종 확정 수치로 교체 예정인 시안 지표입니다.</p>
       </div>
       <div class="perf-stats">
-        <div class="stat-box"><div class="stat-num">3,000+</div><div class="stat-label">누적 납품건수(임시)</div></div>
-        <div class="stat-box"><div class="stat-num">500+</div><div class="stat-label">거래 기관·기업(임시)</div></div>
-        <div class="stat-box"><div class="stat-num">10년+</div><div class="stat-label">현장 운영 경험(임시)</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-orders">3,000+</div><div class="stat-label">누적 납품건수(임시)</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-clients">500+</div><div class="stat-label">거래 기관·기업(임시)</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-years">10년+</div><div class="stat-label">현장 운영 경험(임시)</div></div>
       </div>
     </div>
   </section>
 
-  <!-- Partners -->
   <section id="partners">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">PARTNERS &amp; CLIENTS</div>
         <h2>협력 및 납품업체 홍보</h2>
-        <p>확정된 기관·기업 로고는 <code>assets/partners/</code>에 올려 이미지로 교체합니다.</p>
+        <p>확정된 로고는 <code>assets/partners/</code> 하위 폴더에 올려 <code>data/partners.json</code>으로 연결합니다.</p>
       </div>
-      <div class="partner-grid">
+      <div class="partner-grid" id="partnerGrid">
         <div class="partner-card">대구광역시<small>지자체 (예시)</small></div>
         <div class="partner-card">수성구청<small>공공기관 (예시)</small></div>
         <div class="partner-card">대한체육회<small>단체 (예시)</small></div>
@@ -567,7 +599,6 @@
     </div>
   </section>
 
-  <!-- Quote -->
   <section id="quote" class="quote-sec">
     <div class="container">
       <div class="section-head">
@@ -583,16 +614,17 @@
           <div class="form-field"><label for="qty">예상 수량</label><input id="qty" type="text" placeholder="예: 1,000개" /></div>
           <div class="form-field form-full"><label for="note">요청사항</label><textarea id="note" rows="4" placeholder="인쇄 사양, 행사 일정, 납품 지역 등을 적어주세요."></textarea></div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">견적요청 접수</button>
+        <button type="submit" class="btn btn-red" style="width:100%; padding:14px;">견적요청 접수</button>
       </form>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div><strong style="color:#fff; font-size:18px;">TS365 티에스기프트 (더수)</strong><br /><span style="color:#94a3b8;">기업·공공기관 판촉물·기념품 전문</span></div>
+        <div class="footer-logo-box">
+          <img src="assets/logo/main/ts365-logo.png" alt="TS365 티에스기프트 로고" onerror="this.parentElement.outerHTML='<strong style=&quot;color:#fff;font-size:18px;&quot;>TS365 티에스기프트 (더수)</strong>';" />
+        </div>
         <div>대표번호 <strong style="color:#f4dca6; font-size:16px;">1644-8903</strong> · 급한연락 010-4632-0723</div>
       </div>
       <div class="footer-info">
@@ -608,13 +640,11 @@
     </div>
   </footer>
 
-  <!-- Floating Buttons -->
   <div class="floating-actions">
-    <a href="#" onclick="alert('TS365 오픈카톡 링크 확정 후 연결됩니다.'); return false;" class="fab fab-kakao">💬 오픈카톡</a>
+    <a href="#" id="kakaoLink" onclick="if(this.href.endsWith('#')){alert('TS365 오픈카톡 링크 확정 후 연결됩니다.'); return false;}" class="fab fab-kakao">💬 오픈카톡</a>
     <button type="button" class="fab fab-bot" id="botToggle">🤖 로봇채팅</button>
   </div>
 
-  <!-- Chatbot -->
   <div class="chat-panel" id="chatPanel">
     <div class="chat-head">
       <span>TS365 안내 챗봇</span>
@@ -648,18 +678,49 @@
     });
 
     // 상품 필터
-    const fBtns = document.querySelectorAll('.filter-btn');
-    const pCards = document.querySelectorAll('.prod-card');
-    fBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        fBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        pCards.forEach(c => {
-          c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+    function bindProductFilters() {
+      const fBtns = document.querySelectorAll('.filter-btn');
+      const pCards = document.querySelectorAll('.prod-card');
+      fBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          fBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          pCards.forEach(c => {
+            c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+          });
         });
       });
-    });
+    }
+    bindProductFilters();
+
+    // 선택적 JSON 데이터 반영(있을 때만 덮어씀)
+    fetch('data/site.json').then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return;
+      if (d.kakaoOpenChat) document.getElementById('kakaoLink').href = d.kakaoOpenChat;
+      if (d.stats) {
+        const map = { orders: 'orders', clients: 'clients', years: 'years' };
+        Object.keys(map).forEach(k => {
+          if (!d.stats[k]) return;
+          const a = document.getElementById('kpi-' + k);
+          const b = document.getElementById('stat-' + k);
+          if (a) a.textContent = d.stats[k];
+          if (b) b.textContent = d.stats[k];
+        });
+      }
+    }).catch(() => {});
+
+    fetch('data/partners.json').then(r => r.ok ? r.json() : null).then(list => {
+      if (!Array.isArray(list) || !list.length) return;
+      const grid = document.getElementById('partnerGrid');
+      grid.innerHTML = list.map(p => `
+        <div class="partner-card">
+          ${p.logo ? `<img src="${p.logo}" alt="${p.name}" onerror="this.remove();" />` : ''}
+          <span>${p.name}</span>
+          <small>${p.type || ''}</small>
+        </div>
+      `).join('');
+    }).catch(() => {});
 
     // 챗봇
     const panel = document.getElementById('chatPanel');
